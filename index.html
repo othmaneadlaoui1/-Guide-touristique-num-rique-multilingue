@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AtlasVoyage – Explorez les merveilles du Maroc</title>
+  <meta name="description" content="Découvrez le Maroc authentique avec nos guides experts et nos itinéraires personnalisés." />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    /* Appliquer le thème AVANT le rendu (évite le flash blanc) */
+    (function () {
+      try {
+        var t = localStorage.getItem('moroccoTheme');
+        var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+<!-- ================= SPRITE ICONES================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+    <symbol id="i-twitter" viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar" id="navbar">
+  <nav class="container nav-inner">
+    <a href="index.html" class="logo">Atlas<span>Voyage</span></a>
+
+    <!-- Desktop -->
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link active"><svg class="icon"><use href="#i-home"/></svg><span>Accueil</span></a></li>
+      <li><a href="cities.html" class="nav-link"><svg class="icon"><use href="#i-compass"/></svg><span>Villes</span></a></li>
+      <li><a href="map.html" class="nav-link"><svg class="icon"><use href="#i-map"/></svg><span>Carte</span></a></li>
+
+      <li class="dropdown">
+        <button class="nav-link dropdown-toggle" aria-expanded="false">
+          <svg class="icon"><use href="#i-compass"/></svg><span>Explorer</span>
+          <svg class="icon icon-sm chev"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div class="dropdown-menu">
+          <h4>Découvrir</h4>
+          <a href="tours.html"><div class="dd-title"><svg class="icon icon-sm"><use href="#i-route"/></svg>Tours</div><p>Découvrez nos tours guidés</p></a>
+          <a href="guides.html"><div class="dd-title"><svg class="icon icon-sm"><use href="#i-users"/></svg>Guides</div><p>Rencontrez nos guides experts</p></a>
+          <a href="generateur.html"><div class="dd-title"><svg class="icon icon-sm"><use href="#i-settings"/></svg>Générateur de Guide</div><p>Créez votre guide personnalisé</p></a>
+        </div>
+      </li>
+
+      <li class="dropdown">
+        <button class="nav-link dropdown-toggle" aria-expanded="false">
+          <svg class="icon"><use href="#i-calendar"/></svg><span>Planifier</span>
+          <svg class="icon icon-sm chev"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div class="dropdown-menu">
+          <h4>Organisation</h4>
+          <a href="itinerary.html"><div class="dd-title"><svg class="icon icon-sm"><use href="#i-calendar"/></svg>Itinéraire</div><p>Planifiez votre voyage</p></a>
+          <a href="booking.html"><div class="dd-title"><svg class="icon icon-sm"><use href="#i-star"/></svg>Réservation</div><p>Réservez votre expérience</p></a>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Droite -->
+    <div class="nav-actions">
+      <div class="search-wrap">
+        <input type="text" id="searchDesktop" placeholder="Rechercher..." />
+        <svg class="icon icon-sm"><use href="#i-search"/></svg>
+      </div>
+
+      <div id="authDesktop"></div>
+
+      <button class="icon-btn" id="themeToggle" aria-label="Changer de thème">
+        <svg class="icon icon-lg" id="themeIcon"><use href="#i-moon"/></svg>
+      </button>
+
+      <button class="icon-btn burger" id="burger" aria-label="Ouvrir le menu">
+        <svg class="icon icon-xl" id="burgerIcon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="container mobile-inner">
+      <div class="search-wrap mobile-search">
+        <input type="text" id="searchMobile" placeholder="Rechercher..." />
+        <svg class="icon"><use href="#i-search"/></svg>
+      </div>
+
+      <div class="m-group">
+        <h4>Navigation</h4>
+        <a href="index.html" class="m-link active"><svg class="icon"><use href="#i-home"/></svg><span>Accueil</span></a>
+        <a href="cities.html" class="m-link"><svg class="icon"><use href="#i-compass"/></svg><span>Villes</span></a>
+        <a href="map.html" class="m-link"><svg class="icon"><use href="#i-map"/></svg><span>Carte</span></a>
+      </div>
+      <div class="m-group bordered">
+        <h4>Explorer</h4>
+        <a href="tours.html" class="m-link"><svg class="icon"><use href="#i-route"/></svg><span>Tours</span></a>
+        <a href="guides.html" class="m-link"><svg class="icon"><use href="#i-users"/></svg><span>Guides</span></a>
+        <a href="generateur.html" class="m-link"><svg class="icon"><use href="#i-settings"/></svg><span>Générateur de Guide</span></a>
+      </div>
+      <div class="m-group bordered">
+        <h4>Planifier</h4>
+        <a href="itinerary.html" class="m-link"><svg class="icon"><use href="#i-calendar"/></svg><span>Itinéraire</span></a>
+        <a href="booking.html" class="m-link"><svg class="icon"><use href="#i-star"/></svg><span>Réservation</span></a>
+      </div>
+      <div class="m-group bordered" id="authMobile"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://i.pinimg.com/736x/b9/de/f6/b9def60e89f92003cbbdb4d1bf3f10c4.jpg" alt="Maroc" />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="hero-text fade-up">
+        <h1 class="morocco-title">Explorez les merveilles du Maroc</h1>
+        <p>Des médinas animées aux vastes dunes du désert, découvrez un pays riche en culture, en histoire et en beautés naturelles.</p>
+        <div class="btn-row">
+          <a href="cities.html" class="btn btn-primary"><span>Découvrir les villes</span><svg class="icon icon-sm"><use href="#i-chevron-right"/></svg></a>
+          <a href="map.html" class="btn btn-secondary"><span>Explorer la carte</span><svg class="icon icon-sm"><use href="#i-map"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <a href="#destinations" class="scroll-hint">
+      <span>Découvrir plus</span>
+      <svg class="icon icon-xl bounce"><use href="#i-chevron-down"/></svg>
+    </a>
+  </section>
+
+  <!-- ================= DESTINATIONS POPULAIRES ================= -->
+  <section class="section" id="destinations">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="morocco-title">Destinations populaires</h2>
+        <p>Découvrez les villes les plus fascinantes du Maroc, chacune avec son caractère unique et son héritage culturel riche.</p>
+      </div>
+
+      <div id="citiesLoader" class="loader-wrap"><div class="spinner"></div></div>
+      <div id="citiesGrid" class="grid-3" hidden></div>
+
+      <div class="center mt-10">
+        <a href="cities.html" class="btn btn-primary"><span>Voir toutes les destinations</span><svg class="icon icon-sm"><use href="#i-chevron-right"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="section section-muted">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="morocco-title">Nos services</h2>
+        <p>Planifiez votre voyage au Maroc en toute simplicité avec nos services sur mesure.</p>
+      </div>
+
+      <div class="grid-3 services">
+        <div class="card service reveal" style="--d:0s">
+          <div class="service-icon"><svg class="icon icon-2xl"><use href="#i-map"/></svg></div>
+          <h3>Carte interactive</h3>
+          <p>Explorez le Maroc avec notre carte détaillée montrant les points d'intérêt et les itinéraires.</p>
+          <a href="map.html" class="link-arrow"><span>Découvrir la carte</span><svg class="icon icon-xs"><use href="#i-chevron-right"/></svg></a>
+        </div>
+        <div class="card service reveal" style="--d:.1s">
+          <div class="service-icon"><svg class="icon icon-2xl"><use href="#i-users"/></svg></div>
+          <h3>Guides experts</h3>
+          <p>Nos guides qualifiés vous feront découvrir l'histoire et la culture marocaines.</p>
+          <a href="guides.html" class="link-arrow"><span>Rencontrer nos guides</span><svg class="icon icon-xs"><use href="#i-chevron-right"/></svg></a>
+        </div>
+        <div class="card service reveal" style="--d:.2s">
+          <div class="service-icon"><svg class="icon icon-2xl"><use href="#i-route"/></svg></div>
+          <h3>Itinéraires personnalisés</h3>
+          <p>Créez votre propre circuit en sélectionnant les lieux que vous souhaitez visiter.</p>
+          <a href="itinerary.html" class="link-arrow"><span>Planifier votre voyage</span><svg class="icon icon-xs"><use href="#i-chevron-right"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CALL TO ACTION ================= -->
+  <section class="cta">
+    <div class="cta-bg">
+      <img src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?q=80&w=1600" alt="Maroc paysage" />
+      <div class="cta-overlay"></div>
+    </div>
+    <div class="container cta-content reveal">
+      <h2 class="morocco-title">Prêt pour l'aventure?</h2>
+      <p>Commencez à explorer les villes fascinantes du Maroc et créez votre itinéraire de voyage personnalisé dès maintenant.</p>
+      <div class="btn-row center-row">
+        <a href="cities.html" class="btn btn-primary"><svg class="icon icon-sm"><use href="#i-compass"/></svg><span>Explorer les villes</span></a>
+        <a href="guides.html" class="btn btn-secondary"><svg class="icon icon-sm"><use href="#i-users"/></svg><span>Trouver un guide</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3 class="morocco-title logo-footer">Atlas<span>Voyage</span></h3>
+        <p class="muted">Découvrez le Maroc authentique avec nos guides experts et nos itinéraires personnalisés. Une aventure inoubliable vous attend.</p>
+        <div class="socials">
+          <a href="https://facebook.com" aria-label="Facebook"><svg class="icon icon-lg"><use href="#i-facebook"/></svg></a>
+          <a href="https://instagram.com" aria-label="Instagram"><svg class="icon icon-lg"><use href="#i-instagram"/></svg></a>
+          <a href="https://twitter.com" aria-label="Twitter"><svg class="icon icon-lg"><use href="#i-twitter"/></svg></a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Liens rapides</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="cities.html">Villes</a></li>
+          <li><a href="guides.html">Nos guides</a></li>
+          <li><a href="map.html">Carte</a></li>
+          <li><a href="itinerary.html">Planifier un voyage</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li><svg class="icon icon-md text-primary"><use href="#i-globe"/></svg><span>7 Avenue Mohammed V, Rabat, Maroc</span></li>
+          <li><svg class="icon icon-md text-primary"><use href="#i-phone"/></svg><a href="tel:+212-555-123-456">+212 555 123 456</a></li>
+          <li><svg class="icon icon-md text-primary"><use href="#i-mail"/></svg><a href="mailto:contact@atlasvoyage.ma">contact@atlasvoyage.ma</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <p>&copy; <span id="year"></span> AtlasVoyage. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
