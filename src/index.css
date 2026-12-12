@@ -1,0 +1,112 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 33% 98%;
+    --foreground: 39 30% 15%;
+
+    --card: 30 33% 98%;
+    --card-foreground: 39 30% 15%;
+
+    --popover: 30 33% 98%;
+    --popover-foreground: 39 30% 15%;
+
+    --primary: 35 74% 55%;
+    --primary-foreground: 39 30% 15%;
+
+    --secondary: 195 100% 35%;
+    --secondary-foreground: 30 33% 98%;
+
+    --muted: 35 30% 92%;
+    --muted-foreground: 39 15% 45%;
+
+    --accent: 15 65% 49%;
+    --accent-foreground: 30 33% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 39 25% 87%;
+    --input: 39 25% 87%;
+    --ring: 35 74% 55%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 39 30% 10%;
+    --foreground: 35 10% 90%;
+
+    --card: 39 30% 13%;
+    --card-foreground: 35 10% 90%;
+
+    --popover: 39 30% 13%;
+    --popover-foreground: 35 10% 90%;
+
+    --primary: 35 74% 55%;
+    --primary-foreground: 39 30% 15%;
+
+    --secondary: 195 100% 35%;
+    --secondary-foreground: 30 33% 98%;
+
+    --muted: 39 30% 20%;
+    --muted-foreground: 35 10% 70%;
+
+    --accent: 15 65% 45%;
+    --accent-foreground: 30 33% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 39 30% 25%;
+    --input: 39 30% 25%;
+    --ring: 35 74% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+  }
+
+  /* Police spéciale pour le titre principal */
+  .morocco-title {
+    @apply font-serif font-bold tracking-wide;
+  }
+
+  /* Style pour les cartes et conteneurs principaux */
+  .morocco-card {
+    @apply bg-card rounded-lg border border-border shadow-sm transition-all hover:shadow-md;
+  }
+
+  /* Style pour le bouton principal */
+  .morocco-button {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 rounded-md px-4 py-2 font-medium transition-colors;
+  }
+
+  /* Style pour le bouton secondaire */
+  .morocco-button-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-md px-4 py-2 font-medium transition-colors;
+  }
+  
+  /* Style pour les grilles */
+  .morocco-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6;
+  }
+
+  /* Animation pour les cartes au survol */
+  .card-hover {
+    @apply transition-transform duration-300 hover:scale-[1.02];
+  }
+}
