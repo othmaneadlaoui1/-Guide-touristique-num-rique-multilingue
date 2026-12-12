@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Calendar, User, Mail, Phone, MessageSquare, Check, Loader2 } from 'lucide-react';
-import { guideService, reservationService } from '../services/api';
+import { guideService, tourService } from '../services/api';
+import { backend } from '../services/backend';
+import { useAuth } from '../context/AuthContext';
 
 const BookingForm = () => {
   const location = useLocation();
@@ -11,10 +13,18 @@ const BookingForm = () => {
   const params = new URLSearchParams(location.search);
   const guideId = params.get('guide') ? parseInt(params.get('guide'), 10) : null;
   
+  const { id: tourId } = useParams();
+  const { user } = useAuth();
+  const [submitError, setSubmitError] = useState('');
+  const { data: tour } = useQuery({
+    queryKey: ['tour', tourId],
+    queryFn: () => tourService.getTourById(tourId),
+    enabled: !!tourId,
+  });
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
+    name: user.nom,
+    email: user.email,
     phone: '',
     date: '',
     message: '',
@@ -52,11 +62,16 @@ const BookingForm = () => {
     if (validateForm()) {
       try {
         // Envoyer la réservation à l'API
-        await reservationService.createReservation(guideId, formData);
+        await backend('reservations', {
+          ...formData,
+          type: tourId ? 'tour' : guideId ? 'guide' : 'general',
+          item_id: tourId || guideId,
+          item_name: tourId ? tour?.titre || `Tour #${tourId}` : guide ? displayName : '',
+        });
         setFormSubmitted(true);
-        setTimeout(() => navigate('/guides'), 5000);
+        setTimeout(() => navigate('/mes-reservations'), 2000);
       } catch (error) {
-        console.error('Erreur lors de la réservation:', error);
+        setSubmitError(error.message);
       }
     }
   };
@@ -91,7 +106,7 @@ const BookingForm = () => {
             </div>
           ) : (
             <>
-              <h1 className="text-2xl md:text-3xl font-bold mb-6">Réserver un guide</h1>
+              <h1 className="text-2xl md:text-3xl font-bold mb-6">{tourId ? `Réserver : ${tour?.titre || 'tour'}` : 'Réserver un guide'}</h1>
               
               {isLoading ? (
                 <div className="flex justify-center py-8">
@@ -182,6 +197,7 @@ const BookingForm = () => {
                 </div>
                 
                 <div className="mt-8">
+                  {submitError && <p className="text-red-600 mb-3">{submitError}</p>}
                   <button type="submit" className="morocco-button w-full sm:w-auto px-6 py-3">Réserver</button>
                 </div>
               </form>

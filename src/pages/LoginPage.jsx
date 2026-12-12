@@ -1,18 +1,17 @@
 import React from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { LoginForm } from '../components/LoginForm';
 import { useAuth } from '../context/AuthContext';
 
 export function LoginPage() {
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuth();
+  const { user } = useAuth();
+  const { state } = useLocation();
 
   // Rediriger vers la page d'accueil si l'utilisateur est déjà connecté
   React.useEffect(() => {
-    if (isAuthenticated) {
-      navigate('/');
-    }
-  }, [isAuthenticated, navigate]);
+    if (user) navigate(user.role === 'admin' ? '/admin' : state?.from || '/mes-reservations', { replace: true });
+  }, [user]);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background">
@@ -28,7 +27,7 @@ export function LoginPage() {
         <LoginForm />
         <p className="mt-6 text-center text-sm text-gray-600">
           Vous n'avez pas de compte ?{' '}
-          <Link to="/register" className="font-medium text-blue-600 hover:text-blue-500">
+          <Link to="/register" state={state} className="font-medium text-blue-600 hover:text-blue-500">
             Créer un compte
           </Link>
         </p>
