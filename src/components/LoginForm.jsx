@@ -13,7 +13,7 @@ export function LoginForm() {
       await login(email, password);
       setError('');
     } catch (err) {
-      setError('Identifiants invalides');
+      setError(err.message);
     }
   };
 

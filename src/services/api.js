@@ -1,3 +1,4 @@
+import { backend } from './backend';
 import axios from 'axios';
 import {
   MOROCCO_CITIES,
@@ -65,31 +66,11 @@ api.interceptors.response.use(
 
 // Services pour les tours
 export const tourService = {
-  getTours: async () => {
-    try {
-      const response = await api.get('/tours');
-      if (Array.isArray(response.data?.data) && response.data.data.length > 0) {
-        return response.data.data;
-      }
-      return MOROCCO_TOURS;
-    } catch {
-      return MOROCCO_TOURS;
-    }
-  },
+  getTours: async () => backend('list&t=tours'),
 
   getTourById: async (id) => {
-    try {
-      const response = await api.get(`/tours/${id}`);
-      if (response.data?.data) {
-        return response.data.data;
-      }
-    } catch {
-      // Fallback local
-    }
-    const found = MOROCCO_TOURS.find((t) => t.id === Number(id));
-    if (!found) {
-      throw new Error('Tour non trouvé');
-    }
+    const found = (await backend('list&t=tours')).find((x) => x.id === Number(id));
+    if (!found) throw new Error('Tour non trouvé');
     return found;
   },
 
@@ -140,31 +121,11 @@ export const tourService = {
 
 // Services pour les guides
 export const guideService = {
-  getGuides: async () => {
-    try {
-      const response = await api.get('/guides');
-      if (Array.isArray(response.data?.data) && response.data.data.length > 0) {
-        return response.data.data;
-      }
-      return MOROCCO_GUIDES;
-    } catch {
-      return MOROCCO_GUIDES;
-    }
-  },
+  getGuides: async () => backend('list&t=guides'),
 
   getGuideById: async (id) => {
-    try {
-      const response = await api.get(`/guides/${id}`);
-      if (response.data?.data) {
-        return response.data.data;
-      }
-    } catch {
-      // Fallback local
-    }
-    const found = MOROCCO_GUIDES.find((g) => g.id === Number(id));
-    if (!found) {
-      throw new Error('Guide non trouvé');
-    }
+    const found = (await backend('list&t=guides')).find((x) => x.id === Number(id));
+    if (!found) throw new Error('Guide non trouvé');
     return found;
   },
 
@@ -431,31 +392,11 @@ export const clientService = {
 
 // Services pour les villes
 export const cityService = {
-  getCities: async () => {
-    try {
-      const response = await api.get('/cities');
-      if (Array.isArray(response.data?.data) && response.data.data.length > 0) {
-        return response.data.data;
-      }
-      return MOROCCO_CITIES;
-    } catch {
-      return MOROCCO_CITIES;
-    }
-  },
+  getCities: async () => backend('list&t=villes'),
 
   getCityById: async (id) => {
-    try {
-      const response = await api.get(`/cities/${id}`);
-      if (response.data?.data) {
-        return response.data.data;
-      }
-    } catch {
-      // Fallback local
-    }
-    const found = MOROCCO_CITIES.find((c) => c.id === Number(id));
-    if (!found) {
-      throw new Error('Ville non trouvée');
-    }
+    const found = (await backend('list&t=villes')).find((x) => x.id === Number(id));
+    if (!found) throw new Error('Ville non trouvée');
     return found;
   },
 };

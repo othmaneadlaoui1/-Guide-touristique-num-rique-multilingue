@@ -25,6 +25,9 @@ import GenerateurGuide from "./pages/GenerateurGuide";
 import { LoginPage } from "./pages/LoginPage";
 import { RegisterPage } from "./pages/RegisterPage";
 
+import Protected from "./components/Protected";
+import Dashboard from "./pages/Dashboard";
+
 // Créer une instance du QueryClient
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -52,11 +55,13 @@ const App = () => (
                 <Route path="/guides" element={<Guides />} />
                 <Route path="/tours" element={<Tours />} />
                 <Route path="/tours/:id" element={<TourDetail />} />
-                <Route path="/tours/:id/booking" element={<BookingForm />} />
-                <Route path="/booking" element={<BookingForm />} />
+                <Route path="/tours/:id/booking" element={<Protected><BookingForm /></Protected>} />
+                <Route path="/booking" element={<Protected><BookingForm /></Protected>} />
                 <Route path="/itinerary" element={<Itinerary />} />
                 <Route path="/map" element={<MapPage />} />
                 <Route path="/generateur" element={<GenerateurGuide />} />
+                <Route path="/mes-reservations" element={<Protected><Dashboard /></Protected>} />
+                <Route path="/admin" element={<Protected admin><Dashboard admin /></Protected>} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </main>

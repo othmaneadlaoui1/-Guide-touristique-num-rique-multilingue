@@ -169,9 +169,9 @@ const NavBar = () => {
           {/* Bouton de connexion/déconnexion */}
           {isAuthenticated ? (
             <div className="flex items-center space-x-2">
-              <span className="hidden md:inline text-sm">
-                {user?.role === 'admin' ? 'Admin' : 'Utilisateur'}
-              </span>
+              <Link to={user.role === 'admin' ? '/admin' : '/mes-reservations'} className="text-sm underline">
+                {user.role === 'admin' ? 'Admin' : 'Mes réservations'}
+              </Link>
               <button
                 onClick={logout}
                 className="flex items-center space-x-1 px-3 py-2 rounded-md hover:bg-muted transition-colors"
