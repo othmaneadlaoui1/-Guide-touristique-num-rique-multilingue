@@ -7,7 +7,11 @@ function out($data, $code = 200) { http_response_code($code); echo json_encode($
 function fail($msg, $code = 400) { out(['error' => $msg], $code); }
 
 try {
-    $db = new PDO('mysql:host=localhost;dbname=guide_touristique;charset=utf8mb4', 'root', '', [
+    $dbHost = getenv('DB_HOST') ?: 'localhost';
+    $dbName = getenv('DB_NAME') ?: 'guide_touristique';
+    $dbUser = getenv('DB_USER') ?: 'root';
+    $dbPass = getenv('DB_PASS') !== false ? getenv('DB_PASS') : '';
+    $db = new PDO("mysql:host=$dbHost;dbname=$dbName;charset=utf8mb4", $dbUser, $dbPass, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     ]);

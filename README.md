@@ -55,4 +55,93 @@ This project is built with:
 - Tailwind CSS
 
 
+## Lancer le projet avec Docker
+
+Le projet se compose de 3 conteneurs : le frontend (React servi par nginx), le backend (PHP/Apache) et la base de données (MySQL 8). Docker Compose les construit et les relie.
+
+### Prérequis
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installé et **démarré** (attendre que l'indicateur soit vert)
+- Git
+
+Vérifier l'installation :
+
+```
+docker -v
+docker compose version
+```
+
+### Démarrage
+
+```
+# Step 1: Cloner le dépôt et aller dans le dossier du projet.
+git clone <YOUR_GIT_URL>
+cd <YOUR_PROJECT_NAME>
+
+# Step 2: Construire et lancer les 3 conteneurs.
+docker compose up -d --build
+
+# Step 3: Vérifier que les 3 services tournent (db doit être "healthy").
+docker compose ps
+```
+
+Ensuite, ouvrir http://localhost:8080.
+
+Le premier lancement télécharge les images Docker et peut prendre plusieurs minutes. Les lancements suivants prennent quelques secondes. Au premier démarrage, MySQL importe automatiquement `backend/database.sql` puis `backend/catalogue.sql`.
+
+### Ports utilisés
+
+| Port | Service |
+|------|---------|
+| 8080 | Site web (frontend) |
+| 8081 | API backend directe (pour les tests) |
+| 3307 | MySQL (pour DBeaver ou Workbench) |
+
+### Configuration facultative (.env)
+
+Le projet démarre sans configuration. Si un port est déjà utilisé sur votre machine, ou pour changer les mots de passe de la base :
+
+```
+# Windows
+copy .env.example .env
+
+# Mac / Linux
+cp .env.example .env
+```
+
+Modifier ensuite les valeurs dans `.env`, puis relancer avec `docker compose up -d`. Le fichier `.env` reste sur votre machine et ne doit jamais être envoyé sur GitHub.
+
+### Commandes utiles
+
+| Action | Commande |
+|--------|----------|
+| Arrêter en gardant les conteneurs | `docker compose stop` |
+| Redémarrer après un `stop` | `docker compose start` |
+| Arrêter et supprimer les conteneurs (données gardées) | `docker compose down` |
+| Relancer après un `down` | `docker compose up -d` |
+| Reconstruire après un changement de code | `docker compose up -d --build` |
+| Voir les logs d'un service | `docker compose logs -f backend` |
+| Effacer aussi la base (comptes et réservations) | `docker compose down -v` |
+
+### Tester que tout fonctionne
+
+```
+curl "http://localhost:8081/index.php?r=list&t=villes"
+curl "http://localhost:8080/api/index.php?r=list&t=villes"
+```
+
+Les deux commandes doivent renvoyer le même JSON (Marrakech, Chefchaouen, etc.). Sous PowerShell, écrire `curl.exe` au lieu de `curl`.
+
+### Problèmes fréquents
+
+| Problème | Solution |
+|----------|----------|
+| `port is already allocated` | Changer le port dans `.env`, puis `docker compose up -d` |
+| Les données ne se chargent pas | `docker compose logs backend` et `docker compose logs db` |
+| Repartir avec une base neuve | `docker compose down -v` puis `docker compose up -d` |
+| Docker ne répond pas | Vérifier que Docker Desktop est démarré |
+
+Ne pas lancer Docker et `npm run dev` en même temps : ils utilisent le même port 8080.
+
+
 
